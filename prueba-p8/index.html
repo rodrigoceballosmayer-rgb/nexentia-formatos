@@ -67,9 +67,11 @@
     <h2><span class="paso">D</span>Mandar un archivo a WhatsApp</h2>
     <p>1. Toca <b>«Compartir archivo»</b> y elige WhatsApp → tu propio chat. Fíjate si aparece WhatsApp y si llega el archivo <code>Prueba_Telefono_001.json</code>.</p>
     <p>2. Toca <b>«Compartir texto»</b> y mándalo al mismo chat (es el mensaje que acompaña al archivo).</p>
+    <p>Si «Compartir archivo» da error, prueba <b>«Compartir archivo .txt»</b>: es el mismo archivo con otra terminación.</p>
     <p>3. Toca <b>«Guardar archivo»</b> (el plan B) y fíjate dónde quedó.</p>
     <div class="botones">
       <button id="btnArchivo">Compartir archivo</button>
+      <button id="btnArchivoTxt">Compartir archivo .txt</button>
       <button id="btnTexto" class="sec">Compartir texto</button>
       <button id="btnGuardar" class="sec">Guardar archivo</button>
     </div>
@@ -277,13 +279,13 @@ function revisarLlegada() {
 }
 
 // ---------- D. Archivos ----------
-function archivoPrueba(tipo) {
+function archivoPrueba(tipo, nombre = "Prueba_Telefono_001.json") {
   const envio = {
     tipo: "nexentia-envio", version: 1, cliente: "CLI-PRUEBA", formato: "prueba", papel: "prueba",
     telefono: { id: estado().id, nombre: "Teléfono de prueba" }, folio: "001",
     creado: new Date().toISOString(), registros: [{ id: `${estado().id}-1`, tipo: "prueba", datos: { nota: "Archivo de prueba de la fase P8. No es de ningún cliente." } }],
   };
-  return new File([JSON.stringify(envio, null, 2)], "Prueba_Telefono_001.json", { type: tipo });
+  return new File([JSON.stringify(envio, null, 2)], nombre, { type: tipo });
 }
 const TEXTO_ACOMPANA = "Prueba P8 · Teléfono de prueba · folio 001\nEste mensaje acompaña al archivo Prueba_Telefono_001.json.";
 async function compartirArchivo() {
@@ -306,7 +308,24 @@ async function compartirArchivo() {
   } catch (e) {
     caja.className = "res aviso";
     caja.textContent = e.name === "AbortError" ? "Cancelaste, o el menú se cerró sin mandar." : `Error al compartir (${e.name}): ${e.message}`;
-    anotar(`Archivo: ${e.name === "AbortError" ? "cancelado" : "error " + e.name}`);
+    anotar(`Archivo: ${e.name === "AbortError" ? "cancelado" : "error " + e.name + " · " + e.message}`);
+  }
+}
+async function compartirArchivoTxt() {
+  const caja = $("resArchivo"); caja.hidden = false; caja.className = "res";
+  const archivo = archivoPrueba("text/plain", "Prueba_Telefono_001.txt");
+  if (!("canShare" in navigator) || !navigator.canShare({ files: [archivo] })) {
+    caja.className = "res mal"; caja.textContent = "Tampoco deja compartir el .txt. Usa «Guardar archivo».";
+    anotar("Archivo .txt: canShare dice que no"); return;
+  }
+  try {
+    await navigator.share({ files: [archivo] });
+    caja.className = "res ok"; caja.textContent = "Se compartió el .txt. Revisa en WhatsApp si llegó Prueba_Telefono_001.txt.";
+    anotar("Archivo .txt: compartido");
+  } catch (e) {
+    caja.className = "res aviso";
+    caja.textContent = e.name === "AbortError" ? "Cancelaste, o el menú se cerró sin mandar." : `Error al compartir (${e.name}): ${e.message}`;
+    anotar(`Archivo .txt: ${e.name === "AbortError" ? "cancelado" : "error " + e.name + " · " + e.message}`);
   }
 }
 async function compartirTexto() {
@@ -402,6 +421,7 @@ TAMANOS.forEach((n) => {
 });
 $("btnArchivo").onclick = compartirArchivo;
 $("btnTexto").onclick = compartirTexto;
+$("btnArchivoTxt").onclick = compartirArchivoTxt;
 $("btnGuardar").onclick = guardarArchivo;
 $("btnPersistir").onclick = pedirPersistir;
 $("btnResultados").onclick = mandarResultados;

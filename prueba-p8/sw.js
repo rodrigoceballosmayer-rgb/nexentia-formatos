@@ -1,5 +1,5 @@
 // Prueba técnica P8: guarda la página para que abra sin conexión.
-const CACHE = "p8-prueba-v1";
+const CACHE = "p8-prueba-v2";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono-192.png", "icono-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(self.clients.claim()); });
