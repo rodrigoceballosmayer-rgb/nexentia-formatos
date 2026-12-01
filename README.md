@@ -15,3 +15,14 @@ Se configura con el enlace, sin cambiar el archivo:
 | `cobros` | Formas de cobro (por defecto: Efectivo, Tarjeta, Transferencia) | `Efectivo,Terminal Mercado Pago,Transferencia` |
 | `cuentas` | Dónde entra o de dónde sale el dinero (por defecto: Caja, Banco) | `Caja,Mercado Pago` |
 | `tel` | Número de WhatsApp al que llega el reporte (opcional) | `5217221234567` |
+
+<!-- formatos-conectados:inicio -->
+## Formatos conectados
+
+Páginas genéricas que se llenan con los datos que llegan en el enlace (después de `#`, que nunca llega a este servidor). Se construyen y se publican desde el repositorio de la Herramienta Nexentia (`formatos/`, `npm run publicar-formatos`): no se editan aquí.
+
+### Mi día
+
+`mi-dia/` — Ventas por canal de cobro, propinas, otros ingresos, gastos y efectivo en caja del día. Las listas (canales, cuentas, categorías, proveedores y empleados) llegan en el enlace que manda la Herramienta Nexentia; lo llenado sale como archivo `.txt` para la bandeja de la herramienta y como resumen de texto. Convive con `movimientos/` («Mi día» v1), que sigue en uso.
+
+<!-- formatos-conectados:fin -->
