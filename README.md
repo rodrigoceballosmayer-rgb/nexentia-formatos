@@ -25,4 +25,12 @@ Páginas genéricas que se llenan con los datos que llegan en el enlace (despué
 
 `mi-dia/` — Ventas por canal de cobro, propinas, otros ingresos, gastos y efectivo en caja del día. Las listas (canales, cuentas, categorías, proveedores y empleados) llegan en el enlace que manda la Herramienta Nexentia; lo llenado sale como archivo `.txt` para la bandeja de la herramienta y como resumen de texto. Convive con `movimientos/` («Mi día» v1), que sigue en uso.
 
+### Requisición
+
+`requisicion/` — Compras (P4.2). Dos papeles en la misma página: «Pido» (el personal pide por área, con lo que hay y lo que falta) y «Autorizo y compro» (autoriza, arma los pedidos por proveedor, los manda por WhatsApp o los compra en la tienda y pasa cada pedido a quien recibe). Las requisiciones y los pedidos pasan entre teléfonos como enlace o archivo; solo quien autoriza manda a la Herramienta Nexentia, en cadena.
+
+### Recepción
+
+`recepcion/` — Compras (P4.2), papel «Recibo». Quien recibe elige el pedido que le pasaron (o registra algo que llegó sin pedido) y anota cuánto llegó, cómo llegó, si vino otra cosa y si regresó algo. No ve precios. Sale como archivo `.txt` para la bandeja de la herramienta; la foto del ticket va aparte.
+
 <!-- formatos-conectados:fin -->
