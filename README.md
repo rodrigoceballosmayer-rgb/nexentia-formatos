@@ -33,4 +33,8 @@ Páginas genéricas que se llenan con los datos que llegan en el enlace (despué
 
 `recepcion/` — Compras (P4.2), papel «Recibo». Quien recibe elige el pedido que le pasaron (o registra algo que llegó sin pedido) y anota cuánto llegó, cómo llegó, si vino otra cosa y si regresó algo. No ve precios. Sale como archivo `.txt` para la bandeja de la herramienta; la foto del ticket va aparte.
 
+### Recetas
+
+`recetas/` — Catálogos (P8.1), papel «Levanto recetas». Quien captura ve sus recetas por levantar, agrupadas por tanda; pesa los ingredientes de cada subreceta y de cada platillo (por porción), quita o agrega ingredientes (los que no están se escriben libres) y anota el rendimiento. Lo listo sale como archivo `.txt` para la bandeja de la herramienta, un registro por receta. No ve precios ni costos. En computadora se ve a lo ancho: la lista a la izquierda y la receta a la derecha.
+
 <!-- formatos-conectados:fin -->

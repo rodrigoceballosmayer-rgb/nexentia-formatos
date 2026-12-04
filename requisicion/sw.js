@@ -1,5 +1,5 @@
-// Formatos conectados: guarda la página para que abra sin conexión. Versión 9b444a35db.
-const CACHE = "nx-formato-9b444a35db";
+// Formatos conectados: guarda la página para que abra sin conexión. Versión 986451cbc1.
+const CACHE = "nx-formato-986451cbc1";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono-180.png", "icono-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
